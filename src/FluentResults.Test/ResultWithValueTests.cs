@@ -137,6 +137,14 @@ namespace FluentResults.Test
         }
 
         [Fact]
+        public void Fail_WithNullError_ShouldThrow()
+        {
+            Action act = () => Result.Fail<int>((IError)null);
+
+            act.Should().Throw<ArgumentNullException>().WithParameterName("error");
+        }
+
+        [Fact]
         public void Fail_WithValidErrors_ShouldReturnFailedResult()
         {
             // Act
