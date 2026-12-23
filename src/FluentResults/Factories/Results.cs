@@ -39,6 +39,9 @@ namespace FluentResults
         /// </summary>
         public static Result Fail(IError error)
         {
+            if (error is null)
+                throw new ArgumentNullException(nameof(error));
+
             var result = new Result();
             result.WithError(error);
             return result;
@@ -103,6 +106,9 @@ namespace FluentResults
         /// </summary>
         public static Result<TValue> Fail<TValue>(IError error)
         {
+            if (error is null)
+                throw new ArgumentNullException(nameof(error));
+
             var result = new Result<TValue>();
             result.WithError(error);
             return result;
